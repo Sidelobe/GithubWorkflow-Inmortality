@@ -17,5 +17,5 @@ jobs:
         with:
           secret: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           repos:
-            Sidelobe/MemorySentinel
-            Sidelobe/Hyperbuffer
+            https://github.com/Sidelobe/MemorySentinel
+            https://github.com/Sidelobe/Hyperbuffer
