@@ -12,17 +12,17 @@ jobs:
     permissions: {}
 
     steps:
-    - name: Verify secret exists
-      shell: bash
+    - name: Dump secret availability
       run: |
-        if [ -z "${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}" ]; then
-          echo "Secret is empty"
+        echo "Repository: ${{ github.repository }}"
+      
+        if [ -n "${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}" ]; then
+          echo "Secret available"
+        else
+          echo "Secret NOT available"
           exit 1
         fi
-        echo "Secret length: ${#TOKEN}"
-      env:
-        TOKEN: ${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}
-        
+      
     - name: Keep cronjob based triggers of GitHub workflows alive
       uses: PhrozenByte/gh-workflow-immortality@v1
       with:
