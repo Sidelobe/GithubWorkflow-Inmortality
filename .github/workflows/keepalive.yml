@@ -12,13 +12,12 @@ jobs:
     permissions: {}
 
     steps:
-      - bash: curl -H "Authorization: Bearer ${{ secrets.PERSONAL_ACCESS_TOKEN }}" https://api.github.com/user/repos
+      - bash: curl -H "Authorization: Bearer ${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}" https://api.github.com/user/repos
       
       - name: Keep cronjob based triggers of GitHub workflows alive
         uses: PhrozenByte/gh-workflow-immortality@v1
         with:
-          dry-run: true
-          secret: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          secret: ${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}
           repos: |
             Sidelobe/MemorySentinel
             Sidelobe/Hyperbuffer
