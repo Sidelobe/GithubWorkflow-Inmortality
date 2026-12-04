@@ -12,16 +12,6 @@ jobs:
     permissions: {}
 
     steps:
-    - name: Test repo secret
-      env:
-        TEST: ${{ secrets.TEST_SECRET }}
-      run: |
-        if [ -z "$TEST" ]; then
-          echo "TEST_SECRET NOT available"
-        else
-          echo "TEST_SECRET available"
-        fi
-          
     - name: Keep cronjob based triggers of GitHub workflows alive
       uses: PhrozenByte/gh-workflow-immortality@v1
       with:
