@@ -16,4 +16,6 @@ jobs:
         uses: PhrozenByte/gh-workflow-immortality@v1
         with:
           secret: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
-          repos: Hyperbuffer
+          repos:
+            Sidelobe/MemorySentinel
+            Sidelobe/Hyperbuffer
