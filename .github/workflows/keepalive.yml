@@ -12,8 +12,6 @@ jobs:
     permissions: {}
 
     steps:
-      - bash: curl -H "Authorization: Bearer ${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}" https://api.github.com/user/repos
-      
       - name: Keep cronjob based triggers of GitHub workflows alive
         uses: PhrozenByte/gh-workflow-immortality@v1
         with:
