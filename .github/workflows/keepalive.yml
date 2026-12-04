@@ -12,10 +12,21 @@ jobs:
     permissions: {}
 
     steps:
-      - name: Keep cronjob based triggers of GitHub workflows alive
-        uses: PhrozenByte/gh-workflow-immortality@v1
-        with:
-          secret: ${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}
-          repos: |
-            Sidelobe/MemorySentinel
-            Sidelobe/Hyperbuffer
+    - name: Verify secret exists
+      shell: bash
+      run: |
+        if [ -z "${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}" ]; then
+          echo "Secret is empty"
+          exit 1
+        fi
+        echo "Secret length: ${#TOKEN}"
+      env:
+        TOKEN: ${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}
+        
+    - name: Keep cronjob based triggers of GitHub workflows alive
+      uses: PhrozenByte/gh-workflow-immortality@v1
+      with:
+        secret: ${{ secrets.WORKFLOW_IMMORTALITY_TOKEN }}
+        repos: |
+          Sidelobe/MemorySentinel
+          Sidelobe/Hyperbuffer
